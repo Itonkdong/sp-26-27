@@ -40,11 +40,7 @@ int main()
     {
         for (int j = 0; j < n; ++j)
         {
-            if (matrix[i][j] == matrix[j][i])
-            {
-                continue;
-            }
-            else
+            if (matrix[i][j] != matrix[j][i])
             {
                 cout << "Asymmetric";
                 return 0;
