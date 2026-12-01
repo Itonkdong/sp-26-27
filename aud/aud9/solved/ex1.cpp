@@ -24,5 +24,52 @@ using namespace std;
 
 int main()
 {
-    // TODO: Implement the exercise.
+    int n, m;
+    cin >> n >> m;
+
+    int matrix[100][100];
+
+
+    // Filling by row
+    for (int i = 0; i < n; ++i)
+    {
+        for (int j = 0; j < m; ++j)
+        {
+            cin >> matrix[i][j];
+        }
+    }
+
+    // // Filling by column
+    // for (int j = 0; j < m; ++j)
+    // {
+    //     for (int i = 0; i < n; ++i)
+    //     {
+    //         cin >> matrix[i][j];
+    //     }
+    // }
+
+    int sum_odd_columns = 0;
+    int sum_even_rows = 0;
+
+    // Filling by row
+    for (int i = 0; i < n; ++i)
+    {
+        for (int j = 0; j < m; ++j)
+        {
+            // odd column
+            if ((j + 1) % 2 != 0)
+            {
+                sum_odd_columns += matrix[i][j];
+            }
+
+            //even row
+            if ((i + 1) % 2 == 0)
+            {
+                sum_even_rows += matrix[i][j];
+            }
+        }
+    }
+
+    int difference = sum_odd_columns - sum_even_rows;
+    cout << "Result is " << difference;
 }
