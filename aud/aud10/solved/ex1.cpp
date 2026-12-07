@@ -25,7 +25,48 @@
 #include <iostream>
 using namespace std;
 
+int fac(int n)
+{
+    if (n == 0)
+    {
+        return 1;
+    }
+
+    return n * fac(n - 1);
+
+
+
+
+
+}
+
+int sfn(int n)
+{
+    if (n == 1)
+    {
+        return 1;
+    }
+
+    return n + sfn(n - 1);
+}
+
+int my_sum(int n)
+{
+    if (n == 1)
+    {
+        return 1;
+    }
+
+    return fac(sfn(n)) + my_sum(n - 1);
+}
+
+
 int main()
 {
+    int n;
+    cin >> n;
+    int result = my_sum(n);
+    cout << "Result is " << result;
+
     // TODO: Implement the exercise.
 }

@@ -24,10 +24,33 @@
  * Section 1.6.
  */
 
+int count8(int n)
+{
+    if (n == 0)
+    {
+        return 0;
+    }
+
+    if (n % 10 == 8 && (n / 10) % 10 == 8)
+    {
+        return 2 + count8(n / 10);
+    }
+
+    if (n % 10 == 8)
+    {
+        return 1 + count8(n / 10);
+    }
+
+    return 0 + count8(n / 10);
+}
+
 #include <iostream>
 using namespace std;
 
 int main()
 {
-    // TODO: Implement the exercise.
+    int n;
+    cin >> n;
+    int result = count8(n);
+    cout << "Result is " << result;
 }

@@ -4,7 +4,7 @@
  *
  * Description
  * -----------
- * Write the recursive function count_down(int n), which prints the integers
+    * Write the recursive function count_down(int n), which prints the integers
  * from n down to 0.
  *
  * Function
@@ -24,7 +24,21 @@
 #include <iostream>
 using namespace std;
 
+void count_down(int n)
+{
+    if (n == 0)
+    {
+        cout << 0;
+        return;
+    }
+
+    cout << n << " ";
+    count_down(n - 1);
+}
+
 int main()
 {
-    // TODO: Implement the exercise.
+    int n;
+    cin >>n;
+    count_down(n);
 }

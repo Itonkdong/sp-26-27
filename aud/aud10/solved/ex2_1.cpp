@@ -25,7 +25,43 @@
 #include <iostream>
 using namespace std;
 
+
+void count_up(int n)
+{
+    if (n == 0)
+    {
+        cout << 0 << " ";
+        return;
+    }
+
+    count_up(n - 1);
+
+    cout << n << " ";
+
+    //
+}
+
+void count_up_version_2(int n, int counter)
+{
+
+    if (counter == n)
+    {
+        cout << n << " ";
+        return;
+    }
+
+
+    cout << counter << " ";
+    count_up_version_2(n , counter + 1);
+}
+
+
+
 int main()
 {
-    // TODO: Implement the exercise.
+    int n;
+    cin >> n;
+    count_up(n);
+    cout << endl;
+    count_up_version_2(n, 0);
 }
