@@ -33,11 +33,6 @@ int fac(int n)
     }
 
     return n * fac(n - 1);
-
-
-
-
-
 }
 
 int sfn(int n)
@@ -67,6 +62,4 @@ int main()
     cin >> n;
     int result = my_sum(n);
     cout << "Result is " << result;
-
-    // TODO: Implement the exercise.
 }

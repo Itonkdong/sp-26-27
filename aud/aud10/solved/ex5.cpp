@@ -41,5 +41,4 @@ int main()
     int n;
     cin >> n;
     cout << "Sum digits is " << sum_digits(n);
-    // TODO: Implement the exercise.
 }

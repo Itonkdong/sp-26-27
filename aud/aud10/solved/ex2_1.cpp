@@ -37,13 +37,10 @@ void count_up(int n)
     count_up(n - 1);
 
     cout << n << " ";
-
-    //
 }
 
 void count_up_version_2(int n, int counter)
 {
-
     if (counter == n)
     {
         cout << n << " ";
@@ -52,9 +49,8 @@ void count_up_version_2(int n, int counter)
 
 
     cout << counter << " ";
-    count_up_version_2(n , counter + 1);
+    count_up_version_2(n, counter + 1);
 }
-
 
 
 int main()

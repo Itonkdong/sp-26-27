@@ -39,6 +39,6 @@ void count_down(int n)
 int main()
 {
     int n;
-    cin >>n;
+    cin >> n;
     count_down(n);
 }
