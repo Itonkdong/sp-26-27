@@ -30,7 +30,43 @@
 #include <iostream>
 using namespace std;
 
+void transform(int array[], int size)
+{
+    int bound = size / 2;
+
+    if (size % 2 == 0)
+    {
+        bound--;
+    }
+
+    for (int i = 0; i <= bound; ++i)
+    {
+        int left = array[i];
+        int right = array[size - 1 - i];
+        int newElement = left + right;
+        array[i] = newElement;
+        array[size - 1 - i] = newElement;
+    }
+}
+
+void print_array(int array[], int size)
+{
+    for (int i = 0; i < size; ++i)
+    {
+        cout << *(array + i) << " ";
+    }
+}
+
 int main()
 {
-    // TODO: Implement the exercise.
+    int n;
+    cin >> n;
+    int array[100];
+    for (int i = 0; i < n; ++i)
+    {
+        cin >> array[i];
+    }
+
+    transform(array, n);
+    print_array(array, n);
 }
