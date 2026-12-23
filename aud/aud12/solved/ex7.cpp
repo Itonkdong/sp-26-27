@@ -11,6 +11,7 @@
  * Example
  * -------
  *     Input: 0v@ePr1m3R
+ *     VEpRMr
  *     Output: VEpRMr
  *
  * Input and Output
@@ -23,10 +24,44 @@
  * Section 2.8.
  */
 
+#include <cctype>
+
+void transform(char string[])
+{
+    for (int i = 0; string[i] != '\0'; ++i)
+    {
+        if (isalpha(string[i]))
+        {
+            if (isupper(string[i]))
+            {
+                string[i] = tolower(string[i]);
+            }
+            else
+            {
+                string[i] = toupper(string[i]);
+            }
+        }
+        else
+        {
+            // Remove spec chars and digits
+            for (int j = i; string[j] != '\0'; ++j)
+            {
+                string[j] = string[j + 1];
+                if (string[i] == '\0') break;
+            }
+            i--;
+        }
+    }
+}
+
 #include <iostream>
 using namespace std;
 
 int main()
 {
-    // TODO: Implement the exercise.
+    char string[100];
+    cin.getline(string, 100);
+    cout << "Before the function call " << string << endl;
+    transform(string);
+    cout << "Result is " << string;
 }

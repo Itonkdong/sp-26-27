@@ -25,7 +25,20 @@
 #include <iostream>
 using namespace std;
 
+int string_length(char string[])
+{
+    int counter = 0;
+    for (int i = 0; string[i] != '\0'; ++i)
+    {
+        counter++;
+    }
+    return counter;
+}
+
 int main()
 {
-    // TODO: Implement the exercise.
+    char string[100];
+    cin.getline(string, 100);
+    int result = string_length(string);
+    cout << "Result is " << result;
 }

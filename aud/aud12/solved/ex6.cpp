@@ -26,7 +26,38 @@
 #include <iostream>
 using namespace std;
 
+bool is_valid_password(char string[])
+{
+    int letters = 0, digits = 0, spec_chars = 0;
+
+    for (int i = 0; string[i] != '\0'; ++i)
+    {
+        if (isdigit(string[i]))
+        {
+            digits++;
+        }
+        else if (isalpha(string[i]))
+        {
+            letters++;
+        }
+        else
+        {
+            spec_chars++;
+        }
+    }
+
+    if (letters == 0 || digits == 0 || spec_chars == 0)
+    {
+        return false;
+    }
+
+    return true;
+}
+
 int main()
 {
-    // TODO: Implement the exercise.
+    char string[100];
+    cin.getline(string, 100);
+    bool result = is_valid_password(string);
+    cout << "Result is "<<result;
 }

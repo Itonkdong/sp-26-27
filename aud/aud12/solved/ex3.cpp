@@ -30,5 +30,26 @@ using namespace std;
 
 int main()
 {
-    // TODO: Implement the exercise.
+    char string[100];
+    cin.getline(string, 100);
+    int start, length;
+    cin >> start >> length;
+
+    if (start >= strlen(string))
+    {
+        cout << "Error";
+        return 1;
+    }
+
+    char substring[100];
+
+    int j = 0;
+    for (int i = start; (i < start + length) && (string[i] != '\0'); ++i)
+    {
+        substring[j] = string[i];
+        j++;
+    }
+    substring[j] = '\0';
+
+    cout << "Result is " << substring;
 }

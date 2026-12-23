@@ -30,7 +30,34 @@
 #include <iostream>
 using namespace std;
 
+void reverse_string_f(char string[], char reverse_string[])
+{
+    int j = 0;
+    for (int i = strlen(string) - 1; i >= 0; --i)
+    {
+        reverse_string[j] = string[i];
+        j++;
+    }
+    reverse_string[j] = '\0';
+}
+
+bool is_palindrome(char string[])
+{
+    char result_string[100];
+    reverse_string_f(string, result_string);
+
+    if (strcmp(string, result_string) == 0)
+    {
+        return true;
+    }
+
+    return false;
+}
+
 int main()
 {
-    // TODO: Implement the exercise.
+    char string[100];
+    cin.getline(string, 100);
+    bool result = is_palindrome(string);
+    cout << "Result is "<<result;
 }
