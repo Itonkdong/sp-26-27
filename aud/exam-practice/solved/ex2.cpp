@@ -1,48 +1,43 @@
-/*
- * Exam Exercise 2: Forward and Reverse Number Strings
- * ===================================================
- *
- * Description
- * -----------
- * A "Rosary" is formed by concatenating the
- * natural numbers from 1 through N in order.
- * A "Reverse Rosary" concatenates the numbers from N down to 1.
- * For each value from 1 through the entered N,
- * print its Rosary and then its Reverse Rosary.
- *
- * Examples
- * --------
- *     For N = 4, the Rosary is 1234.
- *     For N = 11, the Rosary is 1234567891011.
- *     For N = 5, the Reverse Rosary is 54321.
- *
- *     Output for N = 5:
- *     1
- *     1
- *     12
- *     21
- *     123
- *     321
- *     1234
- *     4321
- *     12345
- *     54321
- *
- * Input and Output
- * ----------------
- * Read N.
- * For each value from 1 to N, print its forward number string and its
- * reverse number string on separate lines.
- *
- * Source
- * ------
- * aud/presentations/5.html#task-2, section 2.2.
- */
-
 #include <iostream>
 using namespace std;
 
+void transform(char string[])
+{
+    for (int i = 0; string[i] != '\0'; ++i)
+    {
+        char current_character = tolower(string[i]);
+        if (string[i] == ' ')
+        {
+            string[i] = '#';
+        }
+        else if (current_character == 'z' ||
+                 current_character == 'x' ||
+                 current_character == 'c' ||
+                 current_character == 'v' ||
+                 current_character == 'b' ||
+                 current_character == 'n' ||
+                 current_character == 'm')
+        {
+            for (int j = i; string[j] != '\0'; ++j)
+            {
+                string[j] = string[j + 1];
+            }
+            i--;
+        }
+    }
+}
+
+
 int main()
 {
-    // TODO: Implement the exercise.
+    int n;
+    cin >> n;
+    cin.ignore();
+    for (int i = 0; i < n; ++i)
+    {
+        char string[100];
+        cin.getline(string, 100);
+        transform(string);
+        cout << string << endl;
+    }
 }
